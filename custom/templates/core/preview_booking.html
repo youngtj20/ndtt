@@ -378,8 +378,8 @@
 
   @media (min-width: 768px) {
     body { display: flex; flex-direction: column; min-height: 100vh; }
-    .reg-page { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
-    .footer-section { flex: 0 0 auto; }
+    .reg-page { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-start; }
+    .lg-footer { flex: 0 0 auto; }
   }
 
   @media (max-width: 767px) {
@@ -415,7 +415,7 @@
   @page { size: A4 landscape; margin: 10mm; }
 
   @media print {
-    .top-element, .footer-section, .reg-actions, .reg-copy, .reg-footnote, .reg-hero { display: none !important; }
+    .lg-header, .lg-footer, .reg-actions, .reg-copy, .reg-footnote, .reg-hero { display: none !important; }
     body { display: block !important; min-height: 0 !important; background: #fff !important; }
     .reg-page { display: block !important; background: #fff !important; padding: 0 !important; }
     .reg-shell { max-width: none; }
