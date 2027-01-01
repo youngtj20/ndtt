@@ -16,7 +16,7 @@
   	<link rel="stylesheet" href="/static/core/assets/css/magnific-popup.css"/>
   	<link rel="stylesheet" href="/static/core/assets/css/animate.min.css"/>
   	<link rel="stylesheet" href="/static/core/assets/css/style.css"/>
-  	
+  	{% include 'custom/_brand_css.html' %}
 	{% endblock %}
 	
 	{% block extra_css %} {% endblock %}
@@ -28,37 +28,15 @@
 	<![endif]-->
 </head>
 	{% block body %}
-	<body>
-		<!--====== Top Section Start ======-->
-		<div class="top-element">
-			<div class="container">
-				<!-- Navigation Menu -->
-				<nav class="mainmenu">
-					<ul class="menu-list">
-						<li><a href="/">Home</a></li>
-						<li><a href="/ap/select/category/">Booking</a></li>
-						<li><a href="/ap/candidate_verification">Take Test</a></li>
-					</ul>
-				</nav>
-				<!-- Top Social Links -->
-				<div class="social">
-					<a href="/">Home <span class="sr-only">(current)</span></a> &nbsp;
-					<a href="/ap/select/category/">Booking</a>
-				</div>
-			</div>
-		</div>
-    
+	<body class="lg-app">
+		{% include 'custom/_brand_header.html' with active='booking' %}
 	{% endblock %}
 
 	{% block content %}
 		main content goes here
 	{% endblock %}
 
-	<footer class="footer-section">
-  		<div class="container pt20 pb20">
-  			<p style="color:#fff;">Copyright &copy; 2017 <a href="https://logicaladdress.com">LogicalAddress Ltd.</a></p>
-  		</div>
-  	</footer>
+	{% include 'custom/_brand_footer.html' %}
     <!--====== Javascripts & Jquery ======-->
 	<script src="/static/core/plugins/jQuery/jQuery-2.2.0.min.js"></script>
 

@@ -1,0 +1,17 @@
+<header class="lg-header">
+  <div class="lg-container lg-header-inner">
+    <a class="lg-brand" href="/" aria-label="Lagos State Driver Theory Test home">
+      <span class="lg-crest" aria-hidden="true"><i class="fa fa-road"></i></span>
+      <span class="lg-brand-text">
+        <span class="lg-brand-state">Lagos State</span>
+        <span class="lg-brand-app">Driver Theory Test</span>
+      </span>
+    </a>
+    <nav class="lg-nav" aria-label="Primary">
+      <a href="/"{% if active == 'home' %} class="is-active" aria-current="page"{% endif %}>Home</a>
+      <a href="/ap/select/category/"{% if active == 'booking' %} class="is-active" aria-current="page"{% endif %}>Book a test</a>
+      <a href="/ap/candidate_verification"{% if active == 'exam' %} class="is-active" aria-current="page"{% endif %}>Take a test</a>
+      <a href="/ap/verify_result"{% if active == 'verify' %} class="is-active" aria-current="page"{% endif %}>Verify result</a>
+    </nav>
+  </div>
+</header>

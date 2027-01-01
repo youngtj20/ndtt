@@ -1,205 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lagos State Driver Theory Test — candidate photo capture">
+  <title>Photo verification | Lagos State Driver Theory Test</title>
+  <link rel="stylesheet" href="/static/custom/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+  {% include 'custom/_brand_css.html' %}
+  <style>
+    .lg-photo-wrap { display: flex; flex-direction: column; min-height: 100vh; }
+    .lg-photo-main { flex: 1 0 auto; padding: 30px 0 20px; }
+    .lg-photo-card { max-width: 640px; margin: 0 auto; }
+    .lg-camera-stage {
+      background: #06170f;
+      border-radius: 10px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      min-height: 320px;
+      overflow: hidden;
+    }
+    .lg-camera-stage #camera { width: 100%; }
+    .lg-camera-stage #camera video,
+    .lg-camera-stage #camera canvas { max-width: 100%; height: auto; border-radius: 6px; }
+    .lg-photo-note { margin-top: 14px; font-size: 12px; color: var(--lg-muted); line-height: 1.6; }
+    .lg-photo-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .lg-photo-actions .btn { border-radius: 8px; font-weight: 700; }
+    .lg-photo-actions .btn-primary { background: var(--lg-green); border-color: var(--lg-green); }
+    .lg-photo-actions .btn-primary:hover { background: var(--lg-green-600); border-color: var(--lg-green-600); }
+    .lg-photo-actions .btn-default { border-color: #cdddd5; color: var(--lg-green-700); }
+  </style>
+  <script src="/static/custom/js/jquery.js"></script>
+  <script src="/static/custom/js/camera.js"></script>
+  <script src="/static/custom/js/knockout-3.4.0.js"></script>
+</head>
+<body class="lg-app lg-photo-wrap">
+  {% include 'custom/_brand_header.html' with active='exam' %}
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
+  <main class="lg-photo-main">
+    <div class="lg-container">
+      <div class="lg-page-head">
+        <p class="lg-eyebrow">Check in</p>
+        <h1>Photo verification</h1>
+        <p>Position your face in the frame and take a snapshot. This photo is attached to your test record.</p>
+        <div class="lg-stepper" aria-label="Progress">
+          <span class="lg-step"><span class="lg-step-dot">1</span> Authenticate</span>
+          <span class="lg-step-sep"></span>
+          <span class="lg-step is-active"><span class="lg-step-dot">2</span> Photo</span>
+          <span class="lg-step-sep"></span>
+          <span class="lg-step"><span class="lg-step-dot">3</span> Exam</span>
+        </div>
+      </div>
 
-    <title>Exam</title>
+      <div class="lg-card lg-photo-card">
+        <div class="lg-card-hd">
+          <span class="lg-card-icon"><i class="fa fa-camera" aria-hidden="true"></i></span>
+          <h2>Capture your photo</h2>
+        </div>
+        <div class="lg-card-bd">
+          <div id="photograph_area">
+            <div class="lg-camera-stage">
+              <div id="camera"></div>
+            </div>
 
-    <!-- Bootstrap Core CSS -->
-    <link href="/static/custom/css/bootstrap.min.css" rel="stylesheet">
+            <p class="lg-photo-note">Sit facing the camera in good lighting. Remove caps, sunglasses or anything covering your face.</p>
 
-    <!-- Custom CSS -->
-    <!-- <link href="/static/custom/css/scrolling-nav.css" rel="stylesheet"> -->
+            <form action="/ap/capture_photo" id="myuploadcapture" method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <input id="myphotodata" type="hidden" name="myphotodata" value="">
+              <input id="examination_number" type="hidden" name="myId" value="">
+              <div id="pre_take_buttons" class="lg-photo-actions">
+                <input class="btn btn-primary" type="button" value="Take snapshot" onClick="preview_snapshot()">
+                <a class="lg-btn lg-btn--outline" href="/ap/logout">Logout</a>
+              </div>
+              <div id="post_take_buttons" class="lg-photo-actions" style="display:none">
+                <input class="btn btn-default" type="button" value="Take another" onClick="cancel_preview()">
+                <input class="btn btn-primary" type="button" value="Save photo and continue" onClick="save_photo()" style="font-weight:bold;">
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 
-    <!-- jQuery -->
-    <script src="/static/custom/js/jquery.js"></script>
-    <script src="/static/custom/js/camera.js"></script>
-    <script src="/static/custom/js/knockout-3.4.0.js"></script>
+  {% include 'custom/_brand_footer.html' %}
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-        <link href='http://fonts.googleapis.com/css?family=Droid+Sans:400,700|Oswald:400,700,300' rel='stylesheet' type='text/css'>
-    <style type="text/css">
-
-      /* Import dulu */
-        @import url(http://fonts.googleapis.com/css?family=Roboto);
-
-        body {
-          letter-spacing: 0.1em;
-          color: #444;
-          background:#2e2e2e;
-          background-image: url('/static/custom/images/viobg.jpg');
-          background-position: center;
-          background-attachment: fixed;
-          /*Added Recently*/
-          font-family: 'Roboto', sans-serif;
-          font-size:14px;
-          line-height:1.5;
-          cursor:default;
-          color:#707070
-        }
-
-        h1, h2, h3, h4, h5, h6{
-          font-family: 'Oswald', sans-serif;
-          font-weight:normal;
-          margin-bottom:10px;
-        }
-
-        .styledRadio, .styledCheckbox {
-          display: inline-block;
-        }
-
-        .mother-frame{
-            background-color: #000000; 
-            border-radius: 10px;
-            /*padding:10px; */
-            min-height: 400px;
-            /*background-image: url('img/vio.png');*/
-        }
-
-        .child-frame {
-            background-color: #fff; 
-            border-radius: 10px;
-            margin: 10px; 
-            margin-top: 10px;
-            padding: 10px;
-            z-index: 300;
-            min-height: 400px;
-        }
-
-        .option ul{
-          list-style: none;
-        }
-
-        .option_list li {
-            background-color: rgb(239, 239, 239); 
-            padding: 10px;
-            border-radius: 5px;
-            margin: 20px;
-        }
-
-        .round {
-            /*border-radius: 40px;*/
-            /*margin-right: 20px;*/
-        }
-
-        .but {
-            width: 35px; 
-            height: 35px;
-            margin: 5px;
-        }
-
-        .choice{
-          margin-left: 10px;
-          line-height: 43px;
-          font-size: 14px;
-          /*vertical-align: 14px;*/
-          padding-right: 20px;
-        }
-
-        #action_area{
-          margin-top: 50px;
-          margin-bottom: 10px;
-        }
-
-        .audioButton {
-            position: absolute;
-            right: 10px;
-            /*margin-top: -30px;*/
-            margin-top: 0;
-            margin-right: 30px;
-            display: block;
-            width: 30px;
-            height: 30px;
-            background-image: url('/static/custom/img/giant.png');
-            background-repeat: no-repeat;
-            background-position: 0 -901px;
-        }
-
-        .qaudioButton {
-            right: 40px;
-            position: absolute;
-            display: block;
-            width: 30px;
-            height: 30px;
-            background-image: url('/static/custom/img/giant.png');
-            background-repeat: no-repeat;
-            background-position: 0 -901px;
-        }
-
-        .question{
-          font-size: 16px;
-          margin: 50px;
-        }
-
-    </style>
-
-    <script type="text/javascript">
-
-    $( document ).ready(function() {
+  <script src="/static/custom/js/bootstrap.min.js"></script>
+  <script src="/static/custom/js/jquery.easing.min.js"></script>
+  <script src="/static/custom/js/webcamjs/webcam.js"></script>
+  <script>
+    $(document).ready(function () {
       start_video_for_still();
     });
-    
-    </script>
-
-</head>
-
-<!-- The #page-top ID is part of the scrolling feature - the data-spy and data-target are part of the built-in Bootstrap scrollspy function -->
-
-<body>
-
-    <!-- Intro Section -->
-    <section id="intro" class="intro-section" style="padding-top: 100px;">
-        <div class="container mother-frame">
-            <div class="row child-frame">
-                <!-- STAGE II -->
-
-<!--                 <div class="col-md-6 col-md-offset-3">
-                <div class="login-panel panel-default"> -->
-
-                <div id="photograph_area"  style="display: inline;">
-                  <div class="head">
-                    <h1>Photo Capture</h1>
-                  </div>
-                  <div id="camera"></div>
-                  <form action="/ap/capture_photo" id="myuploadcapture" method="post" enctype="multipart/form-data">
-                    {% csrf_token %}
-                    <input id="myphotodata" type="hidden" name="myphotodata" value=""/>
-                    <input id="examination_number" type="hidden" name="myId" value=""/>
-                    <div id="pre_take_buttons">
-                      <input class="btn btn-primary" type="button" value="Take Snapshot" onClick="preview_snapshot()">
-                      <a href="/ap/logout">Logout</a>
-                    </div>
-                    <div id="post_take_buttons" style="display:none">
-                      <input class="btn btn-default" type="button" value="&lt; Take Another" onClick="cancel_preview()">
-                      <input class="btn btn-primary" type="button" value="Save Photo &gt;" onClick="save_photo()" style="font-weight:bold;">
-                    </div>
-                  </form>
-                </div> <!-- photograph_area -->
-
-                <!-- </div>
-                </div> -->
-        </div>
-    </section>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="/static/custom/js/bootstrap.min.js"></script>
-
-    <!-- Scrolling Nav JavaScript -->
-    <script src="/static/custom/js/jquery.easing.min.js"></script>
-    <!--<script src="/static/custom/js/scrolling-nav.js"></script> -->
-    <script src="/static/custom/js/webcamjs/webcam.js"></script>
-
+  </script>
 </body>
-
 </html>

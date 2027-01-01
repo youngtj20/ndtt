@@ -1,0 +1,48 @@
+{% if compact %}
+<footer class="lg-footer lg-footer--compact">
+  <div class="lg-container lg-footer-compact-row">
+    <span class="lg-footer-brand">Lagos State Driver Theory Test</span>
+    <nav class="lg-footer-compact-links" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/ap/select/category/">Book a test</a>
+      <a href="/ap/candidate_verification">Take a test</a>
+      <a href="/ap/verify_result">Verify a result</a>
+    </nav>
+    <span class="lg-footer-copy">&copy; <span id="lg-year">2026</span> Lagos State Government</span>
+  </div>
+</footer>
+{% else %}
+<footer class="lg-footer">
+  <div class="lg-container">
+    <div class="lg-footer-grid">
+      <div>
+        <p class="lg-footer-brand">Lagos State Driver Theory Test</p>
+        <p>Official portal for booking and taking the computer-based driver theory test in Lagos State.</p>
+        <p class="lg-muted" style="color:#9fb3a8;">Present your test code at the centre on the day of your exam.</p>
+      </div>
+      <div>
+        <h3>Quick links</h3>
+        <a href="/">Home</a>
+        <a href="/ap/select/category/">Book a test</a>
+        <a href="/ap/candidate_verification">Take a test</a>
+        <a href="/ap/verify_result">Verify a result</a>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <p>For booking or exam enquiries, contact your exam centre.</p>
+        <a href="/ap/booking_verification">Check booking status</a>
+      </div>
+    </div>
+    <div class="lg-footer-bottom">
+      <span>&copy; <span id="lg-year">2026</span> Lagos State Government. All rights reserved.</span>
+      <span>Driver Theory Test Portal</span>
+    </div>
+  </div>
+</footer>
+{% endif %}
+<script>
+  (function () {
+    var y = document.getElementById('lg-year');
+    if (y) { y.textContent = new Date().getFullYear(); }
+  })();
+</script>
