@@ -1,14 +1,14 @@
 {% if compact %}
 <footer class="lg-footer lg-footer--compact">
   <div class="lg-container lg-footer-compact-row">
-    <span class="lg-footer-brand">Lagos State Driver Theory Test</span>
+    <span class="lg-footer-brand">{{ state_name }} {{ test_name }}</span>
     <nav class="lg-footer-compact-links" aria-label="Footer">
       <a href="/">Home</a>
       <a href="/ap/select/category/">Book a test</a>
       <a href="/ap/candidate_verification">Take a test</a>
       <a href="/ap/verify_result">Verify a result</a>
     </nav>
-    <span class="lg-footer-copy">&copy; <span id="lg-year">2026</span> Lagos State Government</span>
+    <span class="lg-footer-copy">&copy; <span id="lg-year">2026</span> {{ state_name }} Government</span>
   </div>
 </footer>
 {% else %}
@@ -16,8 +16,8 @@
   <div class="lg-container">
     <div class="lg-footer-grid">
       <div>
-        <p class="lg-footer-brand">Lagos State Driver Theory Test</p>
-        <p>Official portal for booking and taking the computer-based driver theory test in Lagos State.</p>
+        <p class="lg-footer-brand">{{ state_name }} {{ test_name }}</p>
+        <p>Official portal for booking and taking the computer-based driver theory test in {{ state_name }}.</p>
         <p class="lg-muted" style="color:#9fb3a8;">Present your test code at the centre on the day of your exam.</p>
       </div>
       <div>
@@ -34,8 +34,8 @@
       </div>
     </div>
     <div class="lg-footer-bottom">
-      <span>&copy; <span id="lg-year">2026</span> Lagos State Government. All rights reserved.</span>
-      <span>Driver Theory Test Portal</span>
+      <span>&copy; <span id="lg-year">2026</span> {{ state_name }} Government. All rights reserved.</span>
+      <span>{{ test_name }} Portal</span>
     </div>
   </div>
 </footer>

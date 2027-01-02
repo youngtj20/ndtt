@@ -192,3 +192,6 @@ DATE_INPUT_FORMAT = [
 ]
 
 REMOTE_URL = "https://test.ndtt.ng/synchro/"
+
+STATE_NAME = os.environ.get('STATE_NAME', 'Ogun State')
+TEST_NAME = os.environ.get('TEST_NAME', 'Driver Theory Test')
