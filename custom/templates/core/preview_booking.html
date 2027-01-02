@@ -294,6 +294,17 @@
     font-size: 11px;
     line-height: 1.4;
   }
+  .reg-photo {
+    display: block;
+    width: 88px;
+    height: 88px;
+    margin: auto auto 0;
+    border: 1px solid var(--reg-line);
+    border-radius: 8px;
+    background: #fff;
+    object-fit: cover;
+  }
+  .reg-photo + .reg-barcode { margin-top: 8px; }
   .reg-barcode {
     display: block;
     width: 100%;
@@ -500,6 +511,9 @@
         <span class="reg-stub-label">Exam date</span>
         <p class="reg-stub-date">{{ exam_date|date:"j M Y" }}</p>
         <p class="reg-stub-center">{{ exam_venue.exam_venue }}</p>
+        {% if booking.photo %}
+        <img class="reg-photo" src="{{ booking.photo }}" alt="Candidate photo" />
+        {% endif %}
         <img class="reg-barcode" src="/static/custom/images/barcode.svg" alt="" aria-hidden="true" />
       </aside>
     </section>
